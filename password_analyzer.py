@@ -1,4 +1,3 @@
-
 import string
 import math
 
@@ -12,7 +11,6 @@ def score_password(password):
     has_digit = any(char.isdigit() for char in password)
     has_special = any(char in string.punctuation for char in password)
 
-    
     pool = 0
 
     if has_lower:
@@ -29,24 +27,26 @@ def score_password(password):
     if pool > 0:
         entropy = length * math.log2(pool)
 
-
     score = 0
 
     score += min(length * 4, 40)
     score += sum([has_upper, has_lower, has_digit, has_special]) * 10
     score += min(entropy / 2, 20)
 
-    
     unique_ratio = len(set(password)) / length if length > 0 else 0
 
     if unique_ratio < 0.5:
         score -= 15
 
-    
     common_passwords = [
-        "password", "password123", "12345678",
-        "qwerty", "admin", "welcome123",
-        "123456", "abc123"
+        "password",
+        "password123",
+        "12345678",
+        "qwerty",
+        "admin",
+        "welcome123",
+        "123456",
+        "abc123",
     ]
 
     if password.lower() in common_passwords:
@@ -75,8 +75,8 @@ def score_password(password):
             "Uppercase": has_upper,
             "Lowercase": has_lower,
             "Numbers": has_digit,
-            "Special characters": has_special
-        }
+            "Special characters": has_special,
+        },
     }
 
 
